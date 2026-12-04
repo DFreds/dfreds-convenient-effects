@@ -47,7 +47,7 @@
 - Keybindings to open the app in the sidebar or in its own window
 - Extensive API for use in macros
 
-![Convenient Effects](https://www.dfreds-modules.com/assets/images/convenient-effects-app-6dc7002b72d0faf3c1e972332ebdaf0b.png)
+![Convenient Effects](https://raw.githubusercontent.com/DFreds/dfreds-module-docs/main/docs/free-modules/convenient-effects/img/apply-effects.gif)
 
 ## Getting Started
 
