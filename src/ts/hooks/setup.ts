@@ -15,8 +15,20 @@ const Setup: Listener = {
                 "ActiveEffect.prototype.isTemporary",
                 function (this: ActiveEffect<any>, wrapped: (...args: any) => boolean, ...args: any) {
                     const result = wrapped(...args);
-                    return result || Flags.isTemporary(this);
+                    return result || !!Flags.isTemporary(this);
                 },
+                "WRAPPER",
+            );
+
+            libWrapper.register(
+                MODULE_ID,
+                "ActiveEffect.prototype.isExpiryTrackable",
+                function (this: ActiveEffect<any>, wrapped: (...args: any) => boolean, ...args: any) {
+                    const result = wrapped(...args);
+                    const hasExpiryCondition = !!this.duration.expiry || Number.isFinite(this.duration.value);
+                    return result && hasExpiryCondition;
+                },
+                "WRAPPER",
             );
 
             libWrapper.register(
