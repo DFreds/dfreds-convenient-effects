@@ -38,6 +38,14 @@
     effects.
 </p>
 
+## Overview
+
+Convenient Effects adds a sidebar directory of active effects. Select a token and
+click an effect to add or remove it. Dozens of effects for common spells and
+conditions are included for DND5e and SW5e, and you can create your own in any
+system. The included effects work with Midi-QoL, DAE, and Times Up, which track
+durations and conditions automatically.
+
 ## Features
 
 - Adds a new application as a sidebar directory
@@ -47,7 +55,7 @@
 - Keybindings to open the app in the sidebar or in its own window
 - Extensive API for use in macros
 
-![Convenient Effects](https://raw.githubusercontent.com/DFreds/dfreds-module-docs/main/docs/free-modules/convenient-effects/img/apply-effects.gif)
+![Toggling effects on a token from the Convenient Effects app](https://raw.githubusercontent.com/DFreds/dfreds-module-docs/main/docs/free-modules/convenient-effects/img/apply-effects.gif)
 
 ## Getting Started
 
