@@ -32,28 +32,28 @@
 </p>
 
 <p align="center">
-    <b>DFreds Convenient Effects</b> is a FoundryVTT module that adds easy to
-    use toggleable active effects for common use cases. Currently, the DND5e and
-    SW5e systems have pre-created effects, but any system can create their own
-    effects.
+    <b>DFreds Convenient Effects</b> is a Foundry VTT module for creating and
+    toggling active effects from a sidebar directory. Pre-built effects are
+    included for D&D 5e and SW5e, and you can create custom effects in any
+    system.
 </p>
 
 ## Overview
 
 Convenient Effects adds a sidebar directory of active effects. Select a token and
-click an effect to add or remove it. Dozens of effects for common spells and
-conditions are included for DND5e and SW5e, and you can create your own in any
-system. The included effects work with Midi-QoL, DAE, and Times Up, which track
+click an effect to add or remove it. Pre-built effects for common spells and
+conditions are included for D&D 5e and SW5e, and you can create your own in any
+system. The included effects work with Midi-QOL, DAE, and Times Up to track
 durations and conditions automatically.
 
 ## Features
 
-- Adds a new application as a sidebar directory
-- Provides a repository to create and share easy-to-use toggleable active effects
-- Includes dozens of pre-built effects for the DND5e and SW5e systems
-- First-class support for popular modules, such as Midi-QoL, Times Up, DAE, and Token Magic FX
-- Keybindings to open the app in the sidebar or in its own window
-- Extensive API for use in macros
+- Add a sidebar directory for toggleable active effects
+- Create, edit, organize, and share custom active effects
+- Use pre-built effect sets for D&D 5e and SW5e
+- Integrate with Midi-QOL, Times Up, DAE, and Token Magic FX
+- Open the directory in the sidebar or as a floating window via keybindings
+- Control effects from macros and modules through the public API
 
 ![Toggling effects on a token from the Convenient Effects app](https://raw.githubusercontent.com/DFreds/dfreds-module-docs/main/docs/free-modules/convenient-effects/img/apply-effects.gif)
 
