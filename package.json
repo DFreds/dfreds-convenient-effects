@@ -1,7 +1,7 @@
 {
     "name": "dfreds-convenient-effects",
     "version": "1.0.0",
-    "description": "Adds easy to use toggleable active effects for common use cases",
+    "description": "A Foundry VTT module for creating and toggling active effects from a sidebar directory.",
     "private": true,
     "type": "module",
     "scripts": {

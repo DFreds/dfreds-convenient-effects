@@ -1,7 +1,7 @@
 {
     "id": "dfreds-convenient-effects",
     "title": "DFreds Convenient Effects",
-    "description": "Adds easy to use toggleable active effects for common use cases",
+    "description": "A Foundry VTT module for creating and toggling active effects from a sidebar directory.",
     "version": "7.0.0",
     "compatibility": {
         "minimum": 14,
@@ -26,7 +26,7 @@
                 "compatibility": {
                     "verified": "2.7.0"
                 },
-                "reason": "Controls adding the convenient effects app to the sidebar"
+                "reason": "Adds the Convenient Effects directory to the sidebar."
             },
             {
                 "id": "lib-dfreds-migrations",
@@ -34,7 +34,7 @@
                 "compatibility": {
                     "verified": "1.0.4"
                 },
-                "reason": "Handles migrating the convenient effects data when upgrading to a new version"
+                "reason": "Migrates Convenient Effects data when upgrading between versions."
             }
         ],
         "recommends": [
