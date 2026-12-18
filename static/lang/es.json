@@ -1,0 +1,950 @@
+{
+    "ConvenientEffects": {
+        "AppName": "Convenient Effects",
+        "BackupAppName": "Copias de seguridad de Convenient Effects",
+
+        "Setting": {
+            "Player": "Jugador",
+            "TrustedPlayer": "Jugador de confianza",
+            "AssistantGM": "Asistente del GM",
+            "GameMaster": "Game Master",
+            "None": "Ninguno",
+
+            "AppControlsPermissionName": "Permiso de controles de la aplicación",
+            "AppControlsPermissionHint": "Rol mínimo requerido para ver y usar el directorio de Convenient Effects en la barra lateral. Si se establece en Ninguno, el directorio se oculta para todos.",
+
+            "CreateFoldersPermissionName": "Permiso para crear carpetas",
+            "CreateFoldersPermissionHint": "Rol mínimo requerido para crear carpetas de efectos en Convenient Effects. Si se establece en Ninguno, se deshabilita la creación de carpetas para todos. Los usuarios también necesitan el permiso de Foundry para crear objetos.",
+
+            "ApplyEffectsPermissionName": "Permiso para aplicar efectos",
+            "ApplyEffectsPermissionHint": "Rol mínimo requerido para añadir o quitar efectos de Convenient Effects en cualquier actor desde la aplicación, una macro u otro módulo. Los Game Masters siempre pueden aplicar efectos."
+        },
+
+        "Keybinding": {
+            "ToggleAppName": "Alternar aplicación de Convenient Effects",
+            "ToggleAppHint": "Activa el directorio de Convenient Effects en la barra lateral.",
+            "ToggleAppPopoutName": "Alternar ventana emergente de Convenient Effects",
+            "ToggleAppPopoutHint": "Abre o cierra la ventana emergente de Convenient Effects."
+        },
+
+        "Triggers": {
+            "EffectNameLabel": "Nombre del efecto",
+            "EffectNameHint": "El nombre del efecto, exactamente como aparece en la aplicación de Convenient Effects.",
+            "TargetUuidLabel": "Actuar sobre",
+            "TargetUuidHint": "Déjalo vacío para actuar sobre el documento que activó el disparador. Asigna un actor para actuar siempre sobre ese objetivo.",
+            "OverlayLabel": "Como superposición",
+            "OverlayHint": "Muestra el icono del efecto sobre todo el token en lugar de en la esquina.",
+            "AddEffect": {
+                "Label": "Añadir efecto de Convenient Effects",
+                "Description": "Aplica un efecto de Convenient Effects al actor"
+            },
+            "RemoveEffect": {
+                "Label": "Quitar efecto de Convenient Effects",
+                "Description": "Quita un efecto de Convenient Effects del actor"
+            },
+            "ToggleEffect": {
+                "Label": "Alternar efecto de Convenient Effects",
+                "Description": "Aplica el efecto de Convenient Effects si no está presente, o lo quita si ya lo está"
+            }
+        },
+
+        "SearchEffects": "Buscar efectos",
+        "ViewBackups": "Ver copias de seguridad",
+        "ShowFolder": "Mostrar carpeta",
+        "HideFolder": "Ocultar carpeta",
+        "ShowHiddenEffects": "Mostrar efectos ocultos",
+        "ShowChildEffects": "Mostrar efectos hijo",
+        "PrioritizeTargets": "Priorizar objetivos",
+        "NewEffect": "Nuevo efecto",
+        "EditEffect": "Editar efecto",
+        "AddEffect": "Añadir efecto",
+        "RemoveEffect": "Quitar efecto",
+        "Increment": "Incrementar",
+        "Decrement": "Decrementar",
+        "DeleteEffect": "Eliminar efecto",
+        "ShowEffect": "Mostrar efecto",
+        "HideEffect": "Ocultar efecto",
+        "ToggleConvenientEffect": "Alternar efecto de Convenient Effects",
+        "ToggleAsOverlay": "Alternar como superposición",
+        "ToggleStatusEffect": "Alternar efecto de estado",
+        "ResetSystemEffects": "Restablecer efectos del sistema",
+        "ResetSystemEffectsWarning": "Esto restablece los efectos integrados y deshace cualquier efecto personalizado, edición o eliminación.",
+        "ApplyEffectsNotAllowed": "No tienes permiso para aplicar efectos de Convenient Effects.",
+        "NoTokensToToggle": "Selecciona o marca como objetivo un token para alternar este efecto.",
+        "NoTokensToAdd": "Selecciona o marca como objetivo un token para añadir este efecto.",
+        "NoTokensToRemove": "Selecciona o marca como objetivo un token para quitar este efecto.",
+        "InitializeFailed": "Algo salió mal al inicializar Convenient Effects.",
+        "ChosenEffect": "Efecto elegido",
+        "BackupsUpdated": "Las copias de seguridad integradas de Convenient Effects se han actualizado a la versión {version}. Abre la vista de copias de seguridad para ver las novedades.",
+        "EffectsVersionLabel": "Versión",
+        "EffectsVersionTooltip": "Versión actual de las definiciones de Convenient Effects",
+        "BackupEffectsVersionTooltip": "Versión actual de las copias de seguridad integradas de Convenient Effects",
+        "SelectEffect": "Seleccionar efecto",
+        "NoPermissionToRemoveEffect": "No tienes permiso para quitar el efecto {effectName} de la carpeta {originalFolderName}. Se duplicó en la carpeta {newFolderName}.",
+        "NoPermissionToAddEffect": "No tienes permiso para añadir el efecto {effectName} a la carpeta {newFolderName}.",
+
+        "FolderHidden": "Carpeta oculta",
+        "Passive": "Pasivo",
+        "EffectHidden": "Efecto oculto",
+        "Incrementable": "Incrementable (haz clic para aumentar, Shift + clic para disminuir)",
+        "HasNestedEffects": "Tiene efectos anidados",
+        "IsNestedEffect": "Es un efecto anidado",
+        "IsIncrementEffect": "Es un efecto incremental",
+        "StatusEffect": "Efecto de estado",
+        "MidiQolEffects": "Efectos de Midi-QOL",
+        "StackableDae": "DAE acumulable",
+        "TokenMagicEffects": "Efectos de Token Magic",
+
+        "Config": {
+            "Title": "Configuración de Convenient Effects",
+            "FoundryEffectIdLabel": "ID de efecto de Foundry",
+            "FoundryEffectIdHint": "El ID del efecto en Foundry, usado para buscar, añadir o quitar este efecto.",
+            "ConvenientEffectIdLabel": "ID de efecto de Convenient Effects",
+            "ConvenientEffectIdHint": "El ID del efecto en Convenient Effects, usado para buscar, añadir o quitar este efecto.",
+            "TemporaryLabel": "Temporal",
+            "TemporaryHint": "Etiqueta siempre este efecto como temporal, incluso sin duración ni estado.",
+            "ViewableLabel": "Visible",
+            "ViewableHint": "Muestra siempre este efecto en la aplicación de Convenient Effects.",
+            "DynamicLabel": "Dinámico",
+            "DynamicHint": "Aplica cambios dinámicos según los datos del actor. Se gestiona internamente y no se puede editar.",
+            "NestedEffectsLabel": "Efectos anidados",
+            "NestedEffectsHint": "Efectos anidados que se muestran como opciones al añadir o quitar este efecto.",
+            "SubEffectsLabel": "Subefectos",
+            "SubEffectsHint": "Subefectos que se aplican junto con este efecto y se quitan automáticamente cuando este efecto se quita.",
+            "OtherEffectsLabel": "Otros efectos",
+            "OtherEffectsHint": "Otros efectos que se aplican junto con este efecto. Permanecen activos si este efecto se quita.",
+            "IncrementEffectsLabel": "Efectos incrementales",
+            "IncrementEffectsHint": "Efectos hijo ordenados en una cadena incremental. Haz clic para avanzar (Shift + clic para retroceder) o haz clic en un miembro para saltar directamente a él. Usa las flechas para reordenar.",
+            "IncrementMoveUp": "Subir",
+            "IncrementMoveDown": "Bajar",
+
+            "IDsTab": "Identificadores",
+            "FlagsTab": "Indicadores",
+            "DependentEffectsTab": "Efectos dependientes"
+        },
+
+        "Initializing": "Inicializando Convenient Effects...",
+        "FinishedInitializing": "Inicialización de Convenient Effects completada.",
+
+        "Dnd": {
+            "Folders": {
+                "Conditions": "Estados",
+                "Spells": "Conjuros",
+                "ClassFeatures": "Rasgos de clase",
+                "Equipment": "Equipo",
+                "MagicItems": "Objetos mágicos",
+                "Other": "Otros"
+            },
+            "AcidArrow": {
+                "name": "Flecha ácida",
+                "description": "Causa 2d4 de daño por ácido al final del siguiente turno"
+            },
+            "Aid": {
+                "name": "Auxilio",
+                "description": "Aumenta los puntos de golpe actuales y máximos durante 8 horas"
+            },
+            "AlterSelf": {
+                "name": "Alterar el propio aspecto",
+                "description": "Sin efectos activos; dura 1 hora"
+            },
+            "AmuletOfHealth": {
+                "name": "Amuleto de salud",
+                "description": "Sube la Constitución a 19"
+            },
+            "AntilifeShell": {
+                "name": "Caparazón antivida",
+                "description": "Sin efectos activos; dura 1 hora"
+            },
+            "ArcaneHand": {
+                "name": "Mano arcana",
+                "description": "Sin efectos activos; dura 1 minuto"
+            },
+            "Bane": {
+                "name": "Perdición",
+                "description": "Resta 1d4 a todas las tiradas de salvación y tiradas de ataque durante 1 minuto"
+            },
+            "BardicInspiration": {
+                "name": "Inspiración bárdica",
+                "description": "Suma un dado a una sola prueba de característica, tirada de ataque o tirada de salvación en los próximos 10 minutos"
+            },
+            "BardicInspirationD10": {
+                "name": "Inspiración bárdica (d10)",
+                "description": "Para bardos de nivel 10 a nivel 14"
+            },
+            "BardicInspirationD12": {
+                "name": "Inspiración bárdica (d12)",
+                "description": "Para bardos de nivel 15 a nivel 20"
+            },
+            "BardicInspirationD6": {
+                "name": "Inspiración bárdica (d6)",
+                "description": "Para bardos de nivel 1 a nivel 4"
+            },
+            "BardicInspirationD8": {
+                "name": "Inspiración bárdica (d8)",
+                "description": "Para bardos de nivel 5 a nivel 9"
+            },
+            "Barkskin": {
+                "name": "Piel robliza",
+                "description": "Sube la CA a 16 durante 1 hora"
+            },
+            "BeaconOfHope": {
+                "name": "Faro de esperanza",
+                "description": "Otorga ventaja en las tiradas de salvación de Sabiduría y tiradas de salvación contra muerte durante 1 minuto"
+            },
+            "BearsEndurance": {
+                "name": "Resistencia del oso",
+                "description": "Ventaja en las pruebas de Constitución y 2d6 puntos de golpe temporales durante 1 hora"
+            },
+            "BeltOfDwarvenkind": {
+                "name": "Cinturón de los enanos",
+                "description": "- Suma +2 a Constitución hasta un máximo de 20<br/>- Añade resistencia al veneno<br/>- Añade visión en la oscuridad<br/>- Añade el idioma enano"
+            },
+            "BeltOfGiantStrength": {
+                "name": "Cinturón de fuerza de gigante",
+                "description": "Elige entre Cinturón de fuerza de gigante de las colinas, Cinturón de fuerza de gigante de escarcha, Cinturón de fuerza de gigante de piedra, Cinturón de fuerza de gigante de fuego, Cinturón de fuerza de gigante de las nubes o Cinturón de fuerza de gigante de las tormentas"
+            },
+            "BeltOfHillGiantStrength": {
+                "name": "Cinturón de fuerza de gigante de las colinas",
+                "description": "Sube la Fuerza a 21"
+            },
+            "BeltOfFrostGiantStrength": {
+                "name": "Cinturón de fuerza de gigante de escarcha",
+                "description": "Sube la Fuerza a 23"
+            },
+            "BeltOfStoneGiantStrength": {
+                "name": "Cinturón de fuerza de gigante de piedra",
+                "description": "Sube la Fuerza a 23"
+            },
+            "BeltOfFireGiantStrength": {
+                "name": "Cinturón de fuerza de gigante de fuego",
+                "description": "Sube la Fuerza a 25"
+            },
+            "BeltOfCloudGiantStrength": {
+                "name": "Cinturón de fuerza de gigante de las nubes",
+                "description": "Sube la Fuerza a 27"
+            },
+            "BeltOfStormGiantStrength": {
+                "name": "Cinturón de fuerza de gigante de las tormentas",
+                "description": "Sube la Fuerza a 29"
+            },
+            "BlackTentacles": {
+                "name": "Tentáculos negros",
+                "description": "Aplica los efectos del estado apresado durante 1 minuto"
+            },
+            "Bless": {
+                "name": "Bendición",
+                "description": "Suma 1d4 a todas las tiradas de salvación y tiradas de ataque durante 1 minuto"
+            },
+            "Blinded": {
+                "name": "Cegado",
+                "description": "- Una criatura cegada no puede ver y falla automáticamente cualquier prueba de característica que requiera la vista.<br />- Las tiradas de ataque contra la criatura tienen ventaja, y las tiradas de ataque de la criatura tienen desventaja."
+            },
+            "BlindingSickness": {
+                "name": "Enfermedad cegadora",
+                "description": "Desventaja en pruebas de Sabiduría y tiradas de salvación de Sabiduría durante 7 días"
+            },
+            "Blindness": {
+                "name": "Ceguera",
+                "description": "Desventaja en tiradas de ataque mientras otorga ventaja a todos los que ataquen durante 1 minuto"
+            },
+            "BlindnessDeafness": {
+                "name": "Ceguera/Sordera",
+                "description": "Elige entre ceguera o sordera"
+            },
+            "Blur": {
+                "name": "Contorno borroso",
+                "description": "Impone desventaja a todos los que ataquen durante 1 minuto"
+            },
+            "BonusAction": {
+                "name": "Acción adicional",
+                "description": "Sin efectos activos; expira al inicio del turno"
+            },
+            "BootsOfElvenkind": {
+                "name": "Botas élficas",
+                "description": "Ventaja en las pruebas de Sigilo"
+            },
+            "BootsOfTheWinterlands": {
+                "name": "Botas de las tierras invernales",
+                "description": "Añade resistencia al daño por frío"
+            },
+            "BroochOfShielding": {
+                "name": "Broche de escudo",
+                "description": "Añade resistencia al daño de fuerza"
+            },
+            "BracersOfArchery": {
+                "name": "Brazales de arquería",
+                "description": "- Suma +2 al daño de ataques a distancia<br/>- Añade competencia con arco largo y arco corto"
+            },
+            "BracersOfDefense": {
+                "name": "Brazales de defensa",
+                "description": "- Suma +2 a la CA"
+            },
+            "BullsStrength": {
+                "name": "Fuerza de toro",
+                "description": "Ventaja en las pruebas de Fuerza y duplica la capacidad de carga máxima durante 1 hora"
+            },
+            "BullseyeLantern": {
+                "name": "Linterna sorda",
+                "description": "Añade luz de linterna en un cono de 60 grados durante 6 horas"
+            },
+            "Candle": {
+                "name": "Vela",
+                "description": "Añade luz de vela durante 1 hora"
+            },
+            "CatsGrace": {
+                "name": "Gracia felina",
+                "description": "Ventaja en las pruebas de Destreza durante 1 hora"
+            },
+            "ChannelDivinitySacredWeapon": {
+                "name": "Canalizar divinidad: Arma sagrada",
+                "description": "Suma el modificador de Carisma (mínimo +1) a todas las tiradas de ataque con arma y emite luz de 20/40 pies durante 1 minuto"
+            },
+            "ChannelDivinityTurnTheUnholy": {
+                "name": "Canalizar divinidad: Expulsar al profano",
+                "description": "Sin efectos activos; dura 1 minuto. Expira al recibir daño."
+            },
+            "ChannelDivinityTurnUndead": {
+                "name": "Canalizar divinidad: Expulsar muertos vivientes",
+                "description": "Sin efectos activos; dura 1 minuto. Expira al recibir daño."
+            },
+            "CharmPerson": {
+                "name": "Hechizar persona",
+                "description": "Sin efectos activos; dura 1 hora"
+            },
+            "Burrowing": {
+                "name": "Excavando",
+                "description": "Aplica el estado excavando, que oculta el token de toda visión y detección"
+            },
+            "Charmed": {
+                "name": "Hechizado",
+                "description": "- Una criatura hechizada no puede atacar a quien la hechizó ni elegirlo como objetivo de aptitudes ni efectos mágicos dañinos.<br/>- Quien la hechizó tiene ventaja en cualquier prueba de característica para interactuar socialmente con la criatura."
+            },
+            "CloakOfDisplacement": {
+                "name": "Capa de desplazamiento",
+                "description": "Impone desventaja a todos los que ataquen"
+            },
+            "CloakOfElvenkind": {
+                "name": "Capa élfica",
+                "description": "Ventaja en las pruebas de Sigilo"
+            },
+            "CloakOfProtection": {
+                "name": "Capa de protección",
+                "description": "Suma +1 a la CA y +1 a todas las tiradas de salvación"
+            },
+            "CloakOfTheMantaRay": {
+                "name": "Capa de mantarraya",
+                "description": "Añade velocidad de nado de 60 pies"
+            },
+            "Command": {
+                "name": "Orden imperiosa",
+                "description": "Sin efectos activos; dura hasta el final del siguiente turno"
+            },
+            "ComprehendLanguages": {
+                "name": "Comprender idiomas",
+                "description": "Añade todos los idiomas durante 1 hora"
+            },
+            "Concentrating": {
+                "name": "Concentrándose",
+                "description": "Algunos conjuros requieren que mantengas la concentración para conservar su magia activa. Si pierdes la concentración, el conjuro termina."
+            },
+            "Contagion": {
+                "name": "Contagio",
+                "description": "Elige entre enfermedad cegadora, fiebre de la inmundicia, podredumbre de la carne, fuego mental, convulsiones o maldición viscosa"
+            },
+            "CoverHalf": {
+                "name": "Cobertura media",
+                "description": "Suma 2 a la CA y a las tiradas de salvación de Destreza"
+            },
+            "CoverThreeQuarters": {
+                "name": "Cobertura tres cuartos",
+                "description": "Suma 5 a la CA y a las tiradas de salvación de Destreza"
+            },
+            "CoverTotal": {
+                "name": "Cobertura total",
+                "description": "Hace que todos los ataques fallen automáticamente"
+            },
+            "Darkvision": {
+                "name": "Visión en la oscuridad",
+                "description": "Sube la visión en la oscuridad a 60 pies durante 8 horas"
+            },
+            "Dead": {
+                "name": "Muerto",
+                "description": "Sin efectos activos"
+            },
+            "Deafened": {
+                "name": "Ensordecido",
+                "description": "- Una criatura ensordecida no puede oír y falla automáticamente cualquier prueba de característica que requiera el oído."
+            },
+            "Deafness": {
+                "name": "Sordera",
+                "description": "Sin efectos activos; dura 1 minuto"
+            },
+            "DisguiseSelf": {
+                "name": "Disfrazarse",
+                "description": "Sin efectos activos; dura 1 hora"
+            },
+            "DivineFavor": {
+                "name": "Favor divino",
+                "description": "Suma 1d4 de daño radiante a los ataques con arma durante 1 minuto"
+            },
+            "DivineWord": {
+                "name": "Palabra divina",
+                "description": "Añade varios efectos según los puntos de golpe restantes",
+                "dead": "Muerto instantáneamente",
+                "stunned": "Cegado, ensordecido y aturdido durante 1 hora",
+                "blinded": "Ensordecido y cegado durante 10 minutos",
+                "deafened": "Ensordecido durante 1 minuto"
+            },
+            "Dodge": {
+                "name": "Esquivar",
+                "description": "Impone desventaja a todos los que ataquen y otorga ventaja en todas las tiradas de salvación de Destreza hasta el siguiente turno"
+            },
+            "EaglesSplendor": {
+                "name": "Esplendor del águila",
+                "description": "Ventaja en las pruebas de Carisma durante 1 hora"
+            },
+            "Encumbered": {
+                "name": "Sobrecargado",
+                "description": "Reduce el movimiento en 10 pies"
+            },
+            "EnhanceAbility": {
+                "name": "Potenciar característica",
+                "description": "Elige entre Resistencia del oso, Fuerza de toro, Gracia felina, Esplendor del águila, Astucia del zorro o Sabiduría del búho"
+            },
+            "Enlarge": {
+                "name": "Agrandar",
+                "description": "Suma 1d4 al daño y otorga ventaja en pruebas de Fuerza y tiradas de salvación de Fuerza durante 1 minuto"
+            },
+            "EnlargeReduce": {
+                "name": "Agrandar/Reducir",
+                "description": "Elige entre Agrandar o Reducir"
+            },
+            "ExceedingCarryingCapacity": {
+                "name": "Capacidad de carga excedida",
+                "description": "Reduce la velocidad a 5 pies y obliga a arrastrarse"
+            },
+            "Exhaustion": {
+                "name": "Agotamiento",
+                "description": "Haz clic para añadir un nivel de agotamiento. Shift + clic para quitar un nivel. El sistema aplica las penalizaciones de cada nivel automáticamente según la versión de reglas del mundo."
+            },
+            "EyesOfTheEagle": {
+                "name": "Ojos de águila",
+                "description": "Ventaja en las pruebas de Percepción"
+            },
+            "FaerieFire": {
+                "name": "Fuego feérico",
+                "description": "Otorga ventaja a todos los que ataquen durante 1 minuto"
+            },
+            "FalseLife": {
+                "name": "Falsa vida",
+                "description": "Añade puntos de golpe temporales durante 1 hora"
+            },
+            "FeatherFall": {
+                "name": "Caída de pluma",
+                "description": "Sin efectos activos; dura 1 minuto"
+            },
+            "Feeblemind": {
+                "name": "Debilidad mental",
+                "description": "Establece las puntuaciones de Inteligencia y Carisma en 1 hasta que se quite"
+            },
+            "FilthFever": {
+                "name": "Fiebre de la inmundicia",
+                "description": "Desventaja en pruebas de Fuerza, tiradas de salvación de Fuerza y ataques que usen Fuerza durante 7 días"
+            },
+            "FindThePath": {
+                "name": "Encontrar el camino",
+                "description": "Sin efectos activos; dura 1 día"
+            },
+            "FireShield": {
+                "name": "Escudo de fuego",
+                "description": "Elige entre resistencia al frío o al fuego"
+            },
+            "FireShieldColdResistance": {
+                "name": "Escudo de fuego (resistencia al frío)",
+                "description": "Añade resistencia al daño por frío durante 10 minutos"
+            },
+            "FireShieldFireResistance": {
+                "name": "Escudo de fuego (resistencia al fuego)",
+                "description": "Añade resistencia al daño por fuego durante 10 minutos"
+            },
+            "Flanked": {
+                "name": "Flanqueado",
+                "description": "Otorga ventaja a todos los que ataquen cuerpo a cuerpo"
+            },
+            "Flanking": {
+                "name": "Flanqueando",
+                "description": "Otorga ventaja en las tiradas de ataque cuerpo a cuerpo"
+            },
+            "FleshRot": {
+                "name": "Podredumbre de la carne",
+                "description": "Desventaja en pruebas de Carisma y vulnerabilidad a todo daño"
+            },
+            "Fly": {
+                "name": "Volar",
+                "description": "Sube la velocidad de vuelo a 60 pies durante 10 minutos"
+            },
+            "Flying": {
+                "name": "Volando",
+                "description": "Aplica el estado volando, que anula el sentido de la vibración"
+            },
+            "Foresight": {
+                "name": "Presciencia",
+                "description": "Otorga ventaja en tiradas de ataque, pruebas de característica y tiradas de salvación, mientras impone desventaja a todos los que ataquen durante 8 horas"
+            },
+            "FoxsCunning": {
+                "name": "Astucia del zorro",
+                "description": "Ventaja en las pruebas de Inteligencia durante 1 hora"
+            },
+            "FreedomOfMovement": {
+                "name": "Libertad de movimiento",
+                "description": "Sin efectos activos; dura 1 hora"
+            },
+            "Frightened": {
+                "name": "Asustado",
+                "description": "- Una criatura asustada tiene desventaja en las pruebas de característica y tiradas de ataque mientras la fuente de su miedo esté dentro de su línea de visión.<br />- La criatura no puede acercarse voluntariamente a la fuente de su miedo."
+            },
+            "GauntletsOfOgrePower": {
+                "name": "Guanteletes de fuerza de ogro",
+                "description": "Sube la Fuerza a 19"
+            },
+            "GlobeOfInvulnerability": {
+                "name": "Globo de invulnerabilidad",
+                "description": "Sin efectos activos; dura 1 minuto"
+            },
+            "GogglesOfNight": {
+                "name": "Gafas de la noche",
+                "description": "Añade 60 pies de visión en la oscuridad"
+            },
+            "Grappled": {
+                "name": "Agarrado",
+                "description": "La velocidad de una criatura agarrada se convierte en 0 y no puede beneficiarse de ninguna bonificación a su velocidad. El sistema aplica la penalización automáticamente; otros efectos dependen de la versión de reglas del mundo."
+            },
+            "GreatWeaponMaster": {
+                "name": "Maestro en armas grandes",
+                "description": "Resta 5 a los ataques cuerpo a cuerpo, pero suma 10 al daño cuerpo a cuerpo"
+            },
+            "GreaterInvisibility": {
+                "name": "Invisibilidad mayor",
+                "description": "Otorga ventaja en tiradas de ataque mientras impone desventaja a todos los que ataquen durante 1 minuto"
+            },
+            "Guidance": {
+                "name": "Guía",
+                "description": "Suma 1d4 a una prueba de característica o de habilidad durante 1 minuto"
+            },
+            "GuidingBolt": {
+                "name": "Saeta guía",
+                "description": "Otorga ventaja al siguiente atacante o hasta el final del siguiente turno"
+            },
+            "Haste": {
+                "name": "Acelerar",
+                "description": "Duplica la velocidad, suma 2 a la CA y otorga ventaja en tiradas de salvación de Destreza durante 1 minuto"
+            },
+            "HeadbandOfIntellect": {
+                "name": "Diadema de intelecto",
+                "description": "Sube la Inteligencia a 19"
+            },
+            "HeavilyEncumbered": {
+                "name": "Muy sobrecargado",
+                "description": "Reduce el movimiento en 20 pies, desventaja en todas las tiradas de ataque y desventaja en tiradas de salvación de Fuerza, Destreza y Constitución"
+            },
+            "HeroesFeast": {
+                "name": "Festín de los héroes",
+                "description": "Inmunidad al veneno y al estado asustado, ventaja en todas las tiradas de salvación de Sabiduría y los puntos de golpe máximos aumentan en 2d10 durante 24 horas"
+            },
+            "Heroism": {
+                "name": "Heroísmo",
+                "description": "Inmunidad al estado asustado durante 1 minuto"
+            },
+            "HideousLaughter": {
+                "name": "Risa horrible",
+                "description": "Aplica los efectos de los estados derribado e incapacitado durante 1 minuto"
+            },
+            "HoldMonster": {
+                "name": "Inmovilizar monstruo",
+                "description": "Aplica los efectos del estado paralizado durante 1 minuto"
+            },
+            "HoldPerson": {
+                "name": "Inmovilizar persona",
+                "description": "Aplica los efectos del estado paralizado durante 1 minuto"
+            },
+            "HolyAura": {
+                "name": "Aura sagrada",
+                "description": "Ventaja en tiradas de salvación, impone desventaja a todos los que ataquen y emite luz tenue en un radio de 5 pies durante 1 minuto"
+            },
+            "HoodedLantern": {
+                "name": "Linterna con capucha",
+                "description": "Añade luz de linterna con capucha durante 6 horas"
+            },
+            "Hovering": {
+                "name": "Flotando",
+                "description": "Aplica el estado flotando, que anula el sentido de la vibración"
+            },
+            "HuntersMark": {
+                "name": "Marca del cazador",
+                "description": "Sin efectos activos; dura 1 hora"
+            },
+            "Incapacitated": {
+                "name": "Incapacitado",
+                "description": "- Una criatura incapacitada no puede realizar acciones ni reacciones"
+            },
+            "Inspiration": {
+                "name": "Inspiración",
+                "description": "Ventaja en todo; expira tras cualquier acción, tirada de salvación, prueba de característica o prueba de habilidad"
+            },
+            "Invisibility": {
+                "name": "Invisibilidad",
+                "description": "Otorga ventaja en la siguiente tirada de ataque mientras impone desventaja a todos los que ataquen durante 1 hora. Expira tras 1 ataque."
+            },
+            "Invisible": {
+                "name": "Invisible",
+                "description": "- Una criatura invisible es imposible de ver sin la ayuda de la magia o un sentido especial. Para esconderse, la criatura se considera muy oscurecida. Su ubicación puede detectarse por cualquier ruido que haga o cualquier rastro que deje.<br />- Las tiradas de ataque contra la criatura tienen desventaja, y las tiradas de ataque de la criatura tienen ventaja."
+            },
+            "IrresistibleDance": {
+                "name": "Danza irresistible",
+                "description": "Movimiento cero, desventaja en tiradas de salvación de Destreza, desventaja en tiradas de ataque y otorga ventaja a todos los que ataquen durante 1 minuto"
+            },
+            "Jump": {
+                "name": "Salto",
+                "description": "Sin efectos activos; dura 1 minuto"
+            },
+            "KiEmptyBody": {
+                "name": "Ki: Cuerpo vacío",
+                "description": "Otorga ventaja en tiradas de ataque, impone desventaja a todos los que ataquen y otorga resistencia a todo daño excepto fuerza durante 1 minuto"
+            },
+            "KiPatientDefense": {
+                "name": "Ki: Defensa paciente",
+                "description": "Impone desventaja a todos los que ataquen y otorga ventaja en todas las tiradas de salvación de Destreza hasta el siguiente turno"
+            },
+            "Lantern": {
+                "name": "Linterna",
+                "description": "Añade luz de linterna durante 6 horas"
+            },
+            "Light": {
+                "name": "Luz",
+                "description": "Emite luz de 20/40 pies durante 1 hora"
+            },
+            "Longstrider": {
+                "name": "Zancada prodigiosa",
+                "description": "Aumenta todo movimiento en 10 pies durante 1 hora"
+            },
+            "MageArmor": {
+                "name": "Armadura de mago",
+                "description": "Sube la CA a 13 + modificador de Destreza durante 8 horas"
+            },
+            "MantleOfSpellResistance": {
+                "name": "Manto de resistencia a conjuros",
+                "description": "Añade ventaja en las tiradas de salvación contra conjuros"
+            },
+            "MindBlank": {
+                "name": "Mente en blanco",
+                "description": "Añade inmunidad al daño psíquico durante 24 horas"
+            },
+            "Mindfire": {
+                "name": "Fuego mental",
+                "description": "Desventaja en pruebas de Inteligencia y tiradas de salvación de Inteligencia durante 7 días"
+            },
+            "MirrorImage": {
+                "name": "Imagen múltiple",
+                "description": "Sin efectos activos; dura 1 minuto"
+            },
+            "OwlsWisdom": {
+                "name": "Sabiduría del búho",
+                "description": "Ventaja en las pruebas de Sabiduría durante 1 hora"
+            },
+            "Paralyzed": {
+                "name": "Paralizado",
+                "description": "- Una criatura paralizada está incapacitada (consulta el estado) y no puede moverse ni hablar.<br />- La criatura falla automáticamente las tiradas de salvación de Fuerza y Destreza. Las tiradas de ataque contra la criatura tienen ventaja.<br />- Cualquier ataque que impacte a la criatura es un golpe crítico si el atacante está a 5 pies o menos de la criatura."
+            },
+            "PassWithoutTrace": {
+                "name": "Pasar sin rastro",
+                "description": "Suma 10 a las pruebas de Sigilo durante 1 hora"
+            },
+            "PeriaptOfHealth": {
+                "name": "Periapto de salud",
+                "description": "Añade inmunidad a enfermedades"
+            },
+            "PeriaptOfProofAgainstPoison": {
+                "name": "Periapto contra el veneno",
+                "description": "Añade inmunidad al daño por veneno y al estado envenenado"
+            },
+            "Petrified": {
+                "name": "Petrificado",
+                "description": "- Una criatura petrificada se transforma, junto con cualquier objeto no mágico que lleve puesto o cargue, en una sustancia sólida inanimada (normalmente piedra). Su peso se multiplica por diez y deja de envejecer.<br />- La criatura está incapacitada (consulta el estado), no puede moverse ni hablar y no es consciente de su entorno.<br />- Las tiradas de ataque contra la criatura tienen ventaja.<br />- La criatura falla automáticamente las tiradas de salvación de Fuerza y Destreza.<br />- La criatura tiene resistencia a todo daño.<br />- La criatura es inmune al veneno y a las enfermedades, aunque cualquier veneno o enfermedad ya presente en su organismo queda suspendido, no neutralizado. Quita todo el movimiento, otorga ventaja a todos los que ataquen y añade resistencia al daño contra todos los ataques mágicos y físicos"
+            },
+            "Poisoned": {
+                "name": "Envenenado",
+                "description": "- Una criatura envenenada tiene desventaja en tiradas de ataque y pruebas de característica."
+            },
+            "Prone": {
+                "name": "Derribado",
+                "description": "- La única opción de movimiento de una criatura derribada es arrastrarse, a menos que se levante y ponga fin así al estado.<br />- La criatura tiene desventaja en las tiradas de ataque.<br />- Una tirada de ataque contra la criatura tiene ventaja si el atacante está a 5 pies o menos de la criatura. De lo contrario, la tirada de ataque tiene desventaja."
+            },
+            "ProtectionFromAcid": {
+                "name": "Protección contra el ácido",
+                "description": "Añade resistencia al daño por ácido durante 1 hora"
+            },
+            "ProtectionFromCold": {
+                "name": "Protección contra el frío",
+                "description": "Añade resistencia al daño por frío durante 1 hora"
+            },
+            "ProtectionFromEnergy": {
+                "name": "Protección contra energía",
+                "description": "Elige entre resistencia al ácido, frío, fuego, relámpago o trueno"
+            },
+            "ProtectionFromEvilAndGood": {
+                "name": "Protección contra el bien y el mal",
+                "description": "Sin efectos activos; dura 10 minutos"
+            },
+            "ProtectionFromFire": {
+                "name": "Protección contra el fuego",
+                "description": "Añade resistencia al daño por fuego durante 1 hora"
+            },
+            "ProtectionFromLightning": {
+                "name": "Protección contra el relámpago",
+                "description": "Añade resistencia al daño por relámpago durante 1 hora"
+            },
+            "ProtectionFromPoison": {
+                "name": "Protección contra el veneno",
+                "description": "Añade resistencia al veneno durante 1 hora (no otorga ventaja automática en tiradas de salvación contra veneno)"
+            },
+            "ProtectionFromThunder": {
+                "name": "Protección contra el trueno",
+                "description": "Añade resistencia al daño por trueno durante 1 hora"
+            },
+            "Rage": {
+                "name": "Furia",
+                "description": "Ventaja en pruebas de Fuerza y tiradas de salvación de Fuerza, una bonificación variable al daño cuerpo a cuerpo según el nivel de bárbaro y resistencia al daño perforante, contundente y cortante durante 1 minuto. También aplica las resistencias de la Senda del Guerrero Totémico.",
+                "notABarbarian": "El actor seleccionado no es un bárbaro.",
+                "bearTotemFeat": "Espíritu totémico: Oso"
+            },
+            "RangedDisadvantage": {
+                "name": "Desventaja a distancia",
+                "description": "Desventaja en las tiradas de ataque a distancia"
+            },
+            "RayOfFrost": {
+                "name": "Rayo de escarcha",
+                "description": "Reduce el movimiento en 10 pies"
+            },
+            "Reaction": {
+                "name": "Reacción",
+                "description": "Sin efectos activos; expira al inicio del turno"
+            },
+            "Ready": {
+                "name": "Preparar",
+                "description": "Sin efectos activos; expira al inicio del turno"
+            },
+            "RecklessAttack": {
+                "name": "Ataque temerario",
+                "description": "Ventaja en ataques cuerpo a cuerpo durante un turno y otorga ventaja a quienes ataquen durante 1 ronda"
+            },
+            "RecklessAttackAdvantageOnAttacks": {
+                "name": "Ataque temerario (ventaja en ataques)",
+                "description": "Ventaja en ataques cuerpo a cuerpo hasta el final del turno"
+            },
+            "Reduce": {
+                "name": "Reducir",
+                "description": "Resta 1d4 al daño y desventaja en pruebas de Fuerza y tiradas de salvación de Fuerza durante 1 minuto"
+            },
+            "Regenerate": {
+                "name": "Regenerar",
+                "description": "Recupera 1 punto de golpe al inicio de cada turno durante 1 hora"
+            },
+            "ResilientSphere": {
+                "name": "Esfera elástica",
+                "description": "Añade inmunidad total a todo daño y reduce el movimiento a la mitad durante 1 minuto"
+            },
+            "Resistance": {
+                "name": "Resistencia",
+                "description": "Suma 1d4 a una sola tirada de salvación en el próximo minuto"
+            },
+            "Restrained": {
+                "name": "Apresado",
+                "description": "- La velocidad de una criatura apresada se convierte en 0 y no puede beneficiarse de ninguna bonificación a su velocidad.<br />- Las tiradas de ataque contra la criatura tienen ventaja, y las tiradas de ataque de la criatura tienen desventaja.<br />- La criatura tiene desventaja en las tiradas de salvación de Destreza."
+            },
+            "RingOfResistance": {
+                "name": "Anillo de resistencia",
+                "description": "Elige entre resistencia al ácido, al frío, al fuego, a la fuerza, al relámpago, al daño necrótico, al veneno, al daño psíquico, al daño radiante o al trueno"
+            },
+            "RingOfAcidResistance": {
+                "name": "Anillo de resistencia al ácido",
+                "description": "Añade resistencia al ácido"
+            },
+            "RingOfColdResistance": {
+                "name": "Anillo de resistencia al frío",
+                "description": "Añade resistencia al frío"
+            },
+            "RingOfFireResistance": {
+                "name": "Anillo de resistencia al fuego",
+                "description": "Añade resistencia al fuego"
+            },
+            "RingOfForceResistance": {
+                "name": "Anillo de resistencia a la fuerza",
+                "description": "Añade resistencia a la fuerza"
+            },
+            "RingOfLightningResistance": {
+                "name": "Anillo de resistencia al relámpago",
+                "description": "Añade resistencia al relámpago"
+            },
+            "RingOfNecroticResistance": {
+                "name": "Anillo de resistencia al daño necrótico",
+                "description": "Añade resistencia al daño necrótico"
+            },
+            "RingOfPoisonResistance": {
+                "name": "Anillo de resistencia al veneno",
+                "description": "Añade resistencia al veneno"
+            },
+            "RingOfPsychicResistance": {
+                "name": "Anillo de resistencia al daño psíquico",
+                "description": "Añade resistencia al daño psíquico"
+            },
+            "RingOfRadiantResistance": {
+                "name": "Anillo de resistencia al daño radiante",
+                "description": "Añade resistencia al daño radiante"
+            },
+            "RingOfThunderResistance": {
+                "name": "Anillo de resistencia al trueno",
+                "description": "Añade resistencia al trueno"
+            },
+            "RingOfFreeAction": {
+                "name": "Anillo de libertad de acción",
+                "description": "Añade inmunidad a los estados paralizado y apresado"
+            },
+            "RingOfSwimming": {
+                "name": "Anillo de natación",
+                "description": "Añade velocidad de nado de 40 pies"
+            },
+            "RingOfWarmth": {
+                "name": "Anillo de calidez",
+                "description": "Añade resistencia al frío"
+            },
+            "RobeOfEyes": {
+                "name": "Túnica de ojos",
+                "description": "Ventaja en pruebas de Percepción, sube la visión en la oscuridad a 120 pies y sube la visión verdadera a 120 pies"
+            },
+            "RobeOfStars": {
+                "name": "Túnica de estrellas",
+                "description": "Suma +1 a todas las tiradas de salvación"
+            },
+            "RobeOfTheArchmagi": {
+                "name": "Túnica del archimago",
+                "description": "Establece la CA base en 15 + modificador de Destreza, añade ventaja en tiradas de salvación contra conjuros y suma +2 a las tiradas de ataque con conjuro y a la CD de conjuros"
+            },
+            "Seizure": {
+                "name": "Convulsiones",
+                "description": "Desventaja en pruebas de Destreza, tiradas de salvación de Destreza y ataques que usen Destreza durante 7 días"
+            },
+            "Sharpshooter": {
+                "name": "Tirador de primera",
+                "description": "Resta 5 a los ataques a distancia, pero suma 10 al daño a distancia"
+            },
+            "SeeInvisibility": {
+                "name": "Ver invisibilidad",
+                "description": "Otorga 30 pies de ver invisibilidad durante 1 hora"
+            },
+            "Shield": {
+                "name": "Escudo",
+                "description": "Suma 5 a la CA hasta el siguiente turno"
+            },
+            "ShieldOfFaith": {
+                "name": "Escudo de fe",
+                "description": "Suma 2 a la CA durante 10 minutos"
+            },
+            "SlimyDoom": {
+                "name": "Maldición viscosa",
+                "description": "Desventaja en pruebas de Constitución y tiradas de salvación de Constitución durante 7 días"
+            },
+            "Sleeping": {
+                "name": "Durmiendo",
+                "description": "Aplica los estados incapacitado e inconsciente"
+            },
+            "Slow": {
+                "name": "Ralentizar",
+                "description": "Reduce el movimiento a la mitad y resta 2 a la CA y a las tiradas de salvación de Destreza durante 1 minuto"
+            },
+            "SpeakWithAnimals": {
+                "name": "Hablar con los animales",
+                "description": "Sin efectos activos; dura 10 minutos"
+            },
+            "SpeakWithDead": {
+                "name": "Hablar con los muertos",
+                "description": "Sin efectos activos; dura 10 minutos"
+            },
+            "SpeakWithPlants": {
+                "name": "Hablar con las plantas",
+                "description": "Sin efectos activos; dura 10 minutos"
+            },
+            "SpiderClimb": {
+                "name": "Trepar cual arácnido",
+                "description": "Otorga velocidad trepando igual a la velocidad caminando durante 1 hora"
+            },
+            "SpiritGuardians": {
+                "name": "Espíritus guardianes",
+                "description": "Sin efectos activos; dura 10 minutos"
+            },
+            "SpiritualWeapon": {
+                "name": "Arma espiritual",
+                "description": "Sin efectos activos; dura 1 minuto"
+            },
+            "Stoneskin": {
+                "name": "Piel pétrea",
+                "description": "Añade resistencia al daño físico no mágico durante 1 hora"
+            },
+            "StoneOfGoodLuck": {
+                "name": "Piedra de la buena suerte",
+                "description": "Suma +1 a todas las pruebas y tiradas de salvación"
+            },
+            "Stunned": {
+                "name": "Aturdido",
+                "description": "- Una criatura aturdida está incapacitada (consulta el estado), no puede moverse y solo puede hablar de forma entrecortada.<br />- La criatura falla automáticamente las tiradas de salvación de Fuerza y Destreza.<br />- Las tiradas de ataque contra la criatura tienen ventaja."
+            },
+            "Suggestion": {
+                "name": "Sugestión",
+                "description": "Sin efectos activos; dura 8 horas"
+            },
+            "Surprised": {
+                "name": "Sorprendido",
+                "description": "Desventaja en la iniciativa bajo las reglas de 2024"
+            },
+            "Telekinesis": {
+                "name": "Telequinesis",
+                "description": "Sin efectos activos; dura 10 minutos"
+            },
+            "Torch": {
+                "name": "Antorcha",
+                "description": "Añade luz de antorcha durante 1 hora"
+            },
+            "TrueSeeing": {
+                "name": "Visión verdadera",
+                "description": "Otorga 120 pies de visión verdadera durante 1 hora"
+            },
+            "TrueStrike": {
+                "name": "Impacto certero",
+                "description": "Otorga ventaja en el siguiente ataque o hasta el final del siguiente turno"
+            },
+            "Unconscious": {
+                "name": "Inconsciente",
+                "description": "- Una criatura inconsciente está incapacitada (consulta el estado), no puede moverse ni hablar y no es consciente de su entorno.<br />- La criatura suelta todo lo que esté sosteniendo y cae derribada (consulta el estado).<br />- La criatura falla automáticamente las tiradas de salvación de Fuerza y Destreza.<br />- Las tiradas de ataque contra la criatura tienen ventaja.<br />- Cualquier ataque que impacte a la criatura es un golpe crítico si el atacante está a 5 pies o menos de la criatura."
+            },
+            "ViciousMockery": {
+                "name": "Burla dañina",
+                "description": "Impone desventaja en el siguiente ataque o hasta el final del siguiente turno"
+            },
+            "WardingBond": {
+                "name": "Vínculo protector",
+                "description": "Suma 1 a la CA y a las tiradas de salvación, y otorga resistencia a todo daño durante 1 hora"
+            },
+            "WaterBreathing": {
+                "name": "Respirar bajo el agua",
+                "description": "Sin efectos activos; dura 24 horas"
+            },
+            "WaterWalk": {
+                "name": "Caminar sobre el agua",
+                "description": "Sin efectos activos; dura 1 hora"
+            },
+            "Wounded": {
+                "name": "Herido",
+                "description": "Sin efectos activos"
+            }
+        }
+    }
+}
