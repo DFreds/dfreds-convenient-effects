@@ -41,6 +41,7 @@ async function getNestedEffectSelection(
         window: {
             title: effectData.name,
             icon: "fa-solid fa-trees",
+            resizable: true,
         },
         position: {
             width: 480,
@@ -54,8 +55,8 @@ async function getNestedEffectSelection(
             label: "ConvenientEffects.SelectEffect",
             icon: "fa-solid fa-check",
             callback: async (_event, _button, dialog) => {
-                const htmlChoice = $(dialog.element).find('select[name="effect-choice"]').val();
-                return htmlChoice;
+                const select = dialog.element.querySelector<HTMLSelectElement>('select[name="effect-choice"]');
+                return select?.value ?? null;
             },
             default: true,
         },

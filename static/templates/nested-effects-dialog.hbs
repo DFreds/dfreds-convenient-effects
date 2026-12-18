@@ -1,25 +1,32 @@
-<form onsubmit="event.preventDefault();">
-
-    {{{parentEffect.description}}}
-
-    <div class="form-group">
-        <label>{{localize "ConvenientEffects.ChosenEffect"}}</label>
-        <div class="form-fields">
-            <select name="effect-choice" autofocus>
-                {{selectOptions
-                    choices
-                    selected=default
-                    labelAttr="name"
-                    valueAttr="id"
-                }}
-            </select>
-        </div>
+{{#if parentEffect.description}}
+    <div class="nested-effect-parent-description scrollable">
+        {{{parentEffect.description}}}
     </div>
+{{/if}}
 
+<div class="form-group">
+    <label>{{localize "ConvenientEffects.ChosenEffect"}}</label>
+    <div class="form-fields">
+        <select name="effect-choice" autofocus>
+            {{selectOptions
+                choices
+                selected=default
+                labelAttr="name"
+                valueAttr="id"
+            }}
+        </select>
+    </div>
+</div>
+
+<div class="nested-effect-descriptions scrollable">
     {{#each nestedEffects as |nestedEffect|}}
         <div class="nested-effect-description">
             <strong>{{nestedEffect.name}}</strong>
-            {{{nestedEffect.description}}}
+            {{#if nestedEffect.description}}
+                <div class="nested-effect-description-body">
+                    {{{nestedEffect.description}}}
+                </div>
+            {{/if}}
         </div>
     {{/each}}
-</form>
+</div>

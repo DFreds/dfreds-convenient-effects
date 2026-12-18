@@ -71,3 +71,67 @@
         }
     }
 }
+
+#nested-effect-selection-dialog {
+    .window-content {
+        min-height: 0;
+    }
+
+    .dialog-form {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .dialog-content {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .form-footer {
+        flex: none;
+    }
+
+    .nested-effect-parent-description {
+        flex: none;
+        max-height: 25vh;
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .form-group {
+        flex: none;
+    }
+
+    .nested-effect-descriptions {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .nested-effect-description {
+        flex: none;
+
+        > strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .nested-effect-description-body {
+            > :first-child {
+                margin-top: 0;
+            }
+
+            > :last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}
