@@ -173,7 +173,6 @@ class DynamicEffectsHandlerDnd5e extends DynamicEffectsHandler {
         }
 
         this.#addResistancesIfBearTotem(effect, actor, barbarianClass);
-        this.#determineIfPersistentRage(effect, barbarianClass);
     }
 
     #addResistancesIfBearTotem(
@@ -206,14 +205,6 @@ class DynamicEffectsHandlerDnd5e extends DynamicEffectsHandler {
             system.changes.push(
                 ...additionalDamageTypeResistances.map((damageType) => addDamageResistance({ damageType })),
             );
-        }
-    }
-
-    #determineIfPersistentRage(effect: PreCreate<ActiveEffectSource>, barbarianClass: BaseItem<Actor<null>>) {
-        if ((barbarianClass.system as any).levels > 14) {
-            effect.duration = effect.duration ?? {};
-            effect.duration.value = null;
-            effect.duration.units = null;
         }
     }
 }

@@ -15,7 +15,7 @@ import {
 class EffectDefinitionDnd5e extends EffectDefinition {
     override systemId: string = "dnd5e";
 
-    override version: number = 4;
+    override version: number = 5;
 
     override get initialItemEffects(): ItemEffects[] {
         return [conditions(), spells(), classFeatures(), equipment(), magicItems(), other()];

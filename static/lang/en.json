@@ -581,7 +581,7 @@
             },
             "HuntersMark": {
                 "name": "Hunter's Mark",
-                "description": "No active effects and lasts until removed (for now)"
+                "description": "No active effects and lasts for 1 hour"
             },
             "Incapacitated": {
                 "name": "Incapacitated",

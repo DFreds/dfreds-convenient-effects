@@ -169,6 +169,7 @@ function acidArrow(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.AcidArrow.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.AcidArrow.description"),
             img: "icons/magic/acid/projectile-bolts-salvo-green.webp",
+            duration: { expiry: "targetEnd" },
             system: {
                 changes: [
                     {
@@ -431,7 +432,7 @@ function command(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.Command.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.Command.description"),
             img: "icons/magic/fire/explosion-fireball-small-purple.webp",
-            duration: { value: SECONDS.IN_ONE_ROUND_DND5E, units: "seconds" },
+            duration: { expiry: "targetEnd" },
         },
     });
 }
@@ -1163,7 +1164,7 @@ function guidingBolt(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.GuidingBolt.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.GuidingBolt.description"),
             img: "icons/magic/fire/projectile-fireball-smoke-large-blue.webp",
-            duration: { value: SECONDS.IN_ONE_ROUND_DND5E, units: "seconds" },
+            duration: { value: SECONDS.IN_ONE_ROUND_DND5E, units: "seconds", expiry: "turnEnd" },
             flags: { dae: { specialDuration: ["isAttacked"] } },
             system: {
                 changes: [
@@ -1353,6 +1354,7 @@ function huntersMark(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.HuntersMark.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.HuntersMark.description"),
             img: "icons/magic/perception/eye-ringed-glow-angry-small-red.webp",
+            duration: { value: SECONDS.IN_ONE_HOUR, units: "seconds" },
         },
     });
 }
@@ -1454,7 +1456,7 @@ function longstrider(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.Longstrider.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.Longstrider.description"),
             img: "icons/magic/air/wind-stream-blue-gray.webp",
-            duration: { value: SECONDS.IN_TEN_MINUTES, units: "seconds" },
+            duration: { value: SECONDS.IN_ONE_HOUR, units: "seconds" },
             system: {
                 changes: [
                     movementBonus({
@@ -1709,7 +1711,7 @@ function rayOfFrost(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.RayOfFrost.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.RayOfFrost.description"),
             img: "icons/magic/light/beam-rays-blue-small.webp",
-            duration: { value: SECONDS.IN_ONE_ROUND_DND5E, units: "seconds" },
+            duration: { value: SECONDS.IN_ONE_ROUND_DND5E, units: "seconds", expiry: "turnStart" },
             system: {
                 changes: [
                     movementBonus({
@@ -1788,7 +1790,7 @@ function shield(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.Shield.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.Shield.description"),
             img: "icons/magic/defensive/shield-barrier-glowing-triangle-magenta.webp",
-            duration: { value: SECONDS.IN_ONE_ROUND_DND5E, units: "seconds" },
+            duration: { expiry: "targetStart" },
             flags: { dae: { specialDuration: ["turnStart"] } },
             system: {
                 changes: [
@@ -1934,7 +1936,7 @@ function spiderClimb(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.SpiderClimb.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.SpiderClimb.description"),
             img: "icons/magic/control/debuff-chains-blue.webp",
-            duration: { value: SECONDS.IN_TEN_MINUTES, units: "seconds" },
+            duration: { value: SECONDS.IN_ONE_HOUR, units: "seconds" },
             system: {
                 changes: [
                     upgradeMovement({
@@ -2028,7 +2030,7 @@ function trueStrike(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.TrueStrike.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.TrueStrike.description"),
             img: "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
-            duration: { value: SECONDS.IN_ONE_ROUND_DND5E, units: "seconds" },
+            duration: { expiry: "targetEnd" },
             flags: { dae: { specialDuration: ["1Attack"] } },
             system: {
                 changes: [
@@ -2047,7 +2049,7 @@ function viciousMockery(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.ViciousMockery.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.ViciousMockery.description"),
             img: "icons/skills/toxins/cup-goblet-poisoned-spilled.webp",
-            duration: { value: SECONDS.IN_ONE_ROUND_DND5E, units: "seconds" },
+            duration: { expiry: "targetEnd" },
             flags: { dae: { specialDuration: ["1Attack"] } },
             system: {
                 changes: [

@@ -306,6 +306,7 @@ function kiPatientDefense(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.KiPatientDefense.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.KiPatientDefense.description"),
             img: "icons/magic/defensive/shield-barrier-glowing-blue.webp",
+            duration: { expiry: "targetStart" },
             flags: { dae: { specialDuration: ["turnStart"] } },
             system: {
                 changes: [
@@ -350,6 +351,7 @@ function recklessAttack(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.RecklessAttack.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.RecklessAttack.description"),
             img: "icons/skills/melee/blade-tips-triple-bent-white.webp",
+            duration: { expiry: "targetStart" },
             flags: { dae: { specialDuration: ["turnStart"] } },
             system: {
                 changes: [grantAdvantageAttack({ attackType: "all" })],
@@ -365,7 +367,7 @@ function recklessAttackAdvantage(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.RecklessAttackAdvantageOnAttacks.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.RecklessAttackAdvantageOnAttacks.description"),
             img: "icons/skills/melee/blade-tips-triple-bent-white.webp",
-            duration: { value: 1, units: "turns" },
+            duration: { value: 1, units: "turns", expiry: "turnEnd" },
             system: {
                 changes: [advantageAttack({ attackType: "mwak" })],
             },

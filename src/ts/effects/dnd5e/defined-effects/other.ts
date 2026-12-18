@@ -50,6 +50,7 @@ function bonusAction(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.BonusAction.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.BonusAction.description"),
             img: "modules/dfreds-convenient-effects/images/bonus-action.svg",
+            duration: { expiry: "targetStart" },
             flags: {
                 dae: {
                     specialDuration: ["turnStart", "shortRest", "longRest"],
@@ -168,6 +169,7 @@ function dodge(): PreCreate<ActiveEffectSource> {
             description: game.i18n.localize("ConvenientEffects.Dnd.Dodge.description"),
             img: "modules/dfreds-convenient-effects/images/dodging.svg",
             statuses: ["dodging"],
+            duration: { expiry: "targetStart" },
             flags: { dae: { specialDuration: ["turnStart"] } },
             system: {
                 changes: [
@@ -312,6 +314,7 @@ function reaction(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.Reaction.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.Reaction.description"),
             img: "modules/dfreds-convenient-effects/images/reaction.svg",
+            duration: { expiry: "targetStart" },
             flags: {
                 dae: {
                     specialDuration: ["turnStart", "shortRest", "longRest"],
@@ -327,6 +330,7 @@ function ready(): PreCreate<ActiveEffectSource> {
             name: game.i18n.localize("ConvenientEffects.Dnd.Ready.name"),
             description: game.i18n.localize("ConvenientEffects.Dnd.Ready.description"),
             img: "modules/dfreds-convenient-effects/images/ready.svg",
+            duration: { expiry: "targetStart" },
             flags: { dae: { specialDuration: ["turnStart"] } },
         },
     });
