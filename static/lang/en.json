@@ -437,7 +437,7 @@
             },
             "FalseLife": {
                 "name": "False Life",
-                "description": "Add temporary hit points 1 hour"
+                "description": "Add temporary hit points for 1 hour"
             },
             "FeatherFall": {
                 "name": "Feather Fall",
@@ -449,7 +449,7 @@
             },
             "FilthFever": {
                 "name": "Filth Fever",
-                "description": "Disadvantage on strength checks strength saving throws, and attacks that use strength for 7 days"
+                "description": "Disadvantage on strength checks, strength saving throws, and attacks that use strength for 7 days"
             },
             "FindThePath": {
                 "name": "Find the Path",
@@ -569,7 +569,7 @@
             },
             "HolyAura": {
                 "name": "Holy Aura",
-                "description": "Advantage on saving throws, grant disadvantage to all who attack, and emit dim light in 5 radius for 1 minute"
+                "description": "Advantage on saving throws, grant disadvantage to all who attack, and emit dim light in a 5-foot radius for 1 minute"
             },
             "HoodedLantern": {
                 "name": "Hooded Lantern",
@@ -859,7 +859,7 @@
             },
             "Slow": {
                 "name": "Slow",
-                "description": "Halves movement and and subtract 2 from AC and dexterity saving throws for 1 minute"
+                "description": "Halves movement and subtracts 2 from AC and dexterity saving throws for 1 minute"
             },
             "SpeakWithAnimals": {
                 "name": "Speak with Animals",
@@ -923,7 +923,7 @@
             },
             "Unconscious": {
                 "name": "Unconscious",
-                "description": "- An unconscious creature is incapacitated (See the condition) can't move or speak, and is unaware of its surroundings.<br />- The creature drops whatever its holding and falls prone (See the condition).<br />- The creature automatically fails Strength and Dexterity saving throws.<br />- Attack rolls against the creature have advantage.<br />- Any attack that hits the creature is a critical hit if the attacker is within 5 feet of the creature."
+                "description": "- An unconscious creature is incapacitated (see the condition), can't move or speak, and is unaware of its surroundings.<br />- The creature drops whatever it's holding and falls prone (see the condition).<br />- The creature automatically fails Strength and Dexterity saving throws.<br />- Attack rolls against the creature have advantage.<br />- Any attack that hits the creature is a critical hit if the attacker is within 5 feet of the creature."
             },
             "ViciousMockery": {
                 "name": "Vicious Mockery",
