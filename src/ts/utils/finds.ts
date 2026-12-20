@@ -1,4 +1,5 @@
 import { Module } from "@client/packages/_module.mjs";
+import { ActiveEffectSource } from "@client/documents/_module.mjs";
 import { Flags } from "./flags.ts";
 import { notEmpty } from "./types.ts";
 
@@ -177,14 +178,28 @@ function findIncrementParentOf(ceEffectId: string | undefined, { backup }: FindO
     if (!ceEffectId) return undefined;
 
     return findAllEffects({ backup }).find((effect) => {
-        return Flags.getIncrementEffectIds(effect)?.includes(ceEffectId);
+        return Flags.getCeEffectId(effect) !== ceEffectId && Flags.getIncrementEffectIds(effect)?.includes(ceEffectId);
     });
 }
 
+function findExistingIncrementEffectIds(
+    effect: ActiveEffect<any> | PreCreate<ActiveEffectSource>,
+    { backup }: FindOptions = { backup: false },
+): string[] {
+    const ids = Flags.getIncrementEffectIds(effect);
+    if (!ids || ids.length === 0) return [];
+
+    const selfId = Flags.getCeEffectId(effect);
+    const existingIds = new Set(findAllEffects({ backup }).map((existing) => Flags.getCeEffectId(existing)));
+
+    return ids.filter((id) => Boolean(id) && id !== selfId && existingIds.has(id));
+}
+
 function findAllIncrementEffectIds({ backup }: FindOptions): string[] {
-    let incrementEffectIds = findAllEffects({ backup })
-        .flatMap((effect) => Flags.getIncrementEffectIds(effect))
-        .filter(notEmpty);
+    let incrementEffectIds = findAllEffects({ backup }).flatMap((effect) => {
+        const selfId = Flags.getCeEffectId(effect);
+        return (Flags.getIncrementEffectIds(effect) ?? []).filter((id) => Boolean(id) && id !== selfId);
+    });
 
     incrementEffectIds = [...new Set(incrementEffectIds)];
 
@@ -205,5 +220,6 @@ export {
     findEffectByUuid,
     findEffectByCeId,
     findIncrementParentOf,
+    findExistingIncrementEffectIds,
     findAllIncrementEffectIds,
 };

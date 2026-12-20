@@ -167,7 +167,11 @@ class ConvenientEffectConfigV2 extends (HandlebarsApplicationMixin(
     }
 
     #prepareContext(): ConvenientEffectConfigData {
-        const allEffects = findAllEffects({ backup: false });
+        const currentCeEffectId = Flags.getCeEffectId(this.document);
+        const allEffects = findAllEffects({ backup: false }).filter((effect) => {
+            if (effect.id === this.document.id) return false;
+            return !currentCeEffectId || Flags.getCeEffectId(effect) !== currentCeEffectId;
+        });
 
         const currentNestedEffectIds = Flags.getNestedEffectIds(this.document);
         const nestedEffectsData = allEffects.map((effect) => {

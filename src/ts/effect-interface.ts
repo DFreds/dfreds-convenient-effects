@@ -3,6 +3,7 @@ import {
     findAllEffects,
     findDocumentByUuid,
     findDocumentByUuidSync,
+    findExistingIncrementEffectIds,
     findFolder,
     findFolders,
     findIncrementParentOf,
@@ -124,15 +125,19 @@ class EffectInterfaceImpl implements EffectInterface {
                 continue;
             }
 
-            // Generic increment parent: step through its ordered members client-side
-            const incrementEffectIds = Flags.getIncrementEffectIds(effectDataToSend);
-            if (incrementEffectIds && incrementEffectIds.length > 0) {
+            const incrementEffectIds = findExistingIncrementEffectIds(effectDataToSend);
+            if (incrementEffectIds.length > 0) {
+                const visitedEffectIds = new Set<string>();
+                const ceEffectId = Flags.getCeEffectId(effectDataToSend);
+                if (ceEffectId) visitedEffectIds.add(ceEffectId);
+
                 await this.#stepIncrementChain({
                     parentData: effectDataToSend,
                     uuid,
                     direction,
                     overlay,
                     origin,
+                    visitedEffectIds,
                 });
                 continue;
             }
@@ -175,15 +180,14 @@ class EffectInterfaceImpl implements EffectInterface {
         }
     }
 
-    async addEffect({
-        effectId,
-        effectName,
-        effectData,
-        uuid,
-        overlay = false,
-        origin,
-        direction = 1,
-    }: IAddEffect): Promise<Document[]> {
+    async addEffect(params: IAddEffect): Promise<Document[]> {
+        return this.#addEffect(params, new Set());
+    }
+
+    async #addEffect(
+        { effectId, effectName, effectData, uuid, overlay = false, origin, direction = 1 }: IAddEffect,
+        visitedEffectIds: Set<string>,
+    ): Promise<Document[]> {
         const effectDataToSend = await this.#getEffectDataToSend({
             effectId,
             effectName,
@@ -196,20 +200,30 @@ class EffectInterfaceImpl implements EffectInterface {
             return [];
         }
 
+        const ceEffectId = Flags.getCeEffectId(effectDataToSend);
+        if (ceEffectId && visitedEffectIds.has(ceEffectId)) {
+            error(`Cycle detected while applying effect ${effectDataToSend.name}`);
+            return [];
+        }
+
         const document = await findDocumentByUuid(uuid);
         if (!document) {
             error(`Document ${uuid} could not be found`);
             return [];
         }
 
-        const incrementEffectIds = Flags.getIncrementEffectIds(effectDataToSend);
-        if (incrementEffectIds && incrementEffectIds.length > 0) {
+        const nextVisited = new Set(visitedEffectIds);
+        if (ceEffectId) nextVisited.add(ceEffectId);
+
+        const incrementEffectIds = findExistingIncrementEffectIds(effectDataToSend);
+        if (incrementEffectIds.length > 0) {
             await this.#stepIncrementChain({
                 parentData: effectDataToSend,
                 uuid,
                 direction,
                 overlay,
                 origin,
+                visitedEffectIds: nextVisited,
             });
             return [];
         }
@@ -333,14 +347,16 @@ class EffectInterfaceImpl implements EffectInterface {
         direction,
         overlay,
         origin,
+        visitedEffectIds,
     }: {
         parentData: PreCreate<ActiveEffectSource>;
         uuid: string;
         direction: 1 | -1;
         overlay: boolean;
         origin?: ActiveEffectOrigin | null;
+        visitedEffectIds: Set<string>;
     }): Promise<void> {
-        const memberIds = Flags.getIncrementEffectIds(parentData) ?? [];
+        const memberIds = findExistingIncrementEffectIds(parentData);
         if (memberIds.length === 0) return;
 
         const lastIndex = memberIds.length - 1;
@@ -351,25 +367,34 @@ class EffectInterfaceImpl implements EffectInterface {
 
         if (direction === 1) {
             if (appliedIndex === -1) {
-                await this.addEffect({ effectId: memberIds[0], uuid, overlay: effectiveOverlay, origin });
+                await this.#addEffect(
+                    { effectId: memberIds[0], uuid, overlay: effectiveOverlay, origin },
+                    visitedEffectIds,
+                );
             } else if (appliedIndex < lastIndex) {
                 await this.removeEffect({ effectId: memberIds[appliedIndex], uuid });
-                await this.addEffect({
-                    effectId: memberIds[appliedIndex + 1],
-                    uuid,
-                    overlay: effectiveOverlay,
-                    origin,
-                });
+                await this.#addEffect(
+                    {
+                        effectId: memberIds[appliedIndex + 1],
+                        uuid,
+                        overlay: effectiveOverlay,
+                        origin,
+                    },
+                    visitedEffectIds,
+                );
             }
         } else {
             if (appliedIndex > 0) {
                 await this.removeEffect({ effectId: memberIds[appliedIndex], uuid });
-                await this.addEffect({
-                    effectId: memberIds[appliedIndex - 1],
-                    uuid,
-                    overlay: effectiveOverlay,
-                    origin,
-                });
+                await this.#addEffect(
+                    {
+                        effectId: memberIds[appliedIndex - 1],
+                        uuid,
+                        overlay: effectiveOverlay,
+                        origin,
+                    },
+                    visitedEffectIds,
+                );
             } else if (appliedIndex === 0) {
                 await this.removeEffect({ effectId: memberIds[0], uuid });
             }
@@ -397,7 +422,7 @@ class EffectInterfaceImpl implements EffectInterface {
             return;
         }
 
-        const memberIds = Flags.getIncrementEffectIds(parent) ?? [];
+        const memberIds = findExistingIncrementEffectIds(parent);
         let effectiveOverlay = overlay;
         for (const siblingId of memberIds) {
             if (siblingId !== memberCeId && this.hasEffectApplied({ effectId: siblingId, uuid })) {

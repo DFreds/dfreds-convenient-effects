@@ -1,6 +1,7 @@
 import { ActorUUID } from "@common/documents/_module.mjs";
 import { MODULE_ID } from "../constants.ts";
 import { Flags } from "./flags.ts";
+import { findExistingIncrementEffectIds } from "./finds.ts";
 import { findLeveledEffectsHandler } from "../effects/mapping.ts";
 
 /**
@@ -63,8 +64,9 @@ function isStackableDae({ effectName, effect }: { effectName?: string; effect: A
 }
 
 function isEffectIncrementable(effect: ActiveEffect<any>): boolean {
-    const numIncrementIds = Flags.getIncrementEffectIds(effect)?.length ?? 0;
-    return numIncrementIds > 0 || !!findLeveledEffectsHandler()?.isLeveled(effect);
+    const isBackup = Flags.isBackup(effect) ?? false;
+    const incrementIds = findExistingIncrementEffectIds(effect, { backup: isBackup });
+    return incrementIds.length > 0 || !!findLeveledEffectsHandler()?.isLeveled(effect);
 }
 
 export { getActorUuids, getItemType, getApi, isStackableDae, isEffectIncrementable };
