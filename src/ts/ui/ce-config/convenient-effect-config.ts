@@ -83,14 +83,17 @@ class ConvenientEffectConfigV2 extends (HandlebarsApplicationMixin(
         ids: {
             id: "ids",
             template: `modules/${MODULE_ID}/templates/ce-config/ids.hbs`,
+            scrollable: [""],
         },
         flags: {
             id: "flags",
             template: `modules/${MODULE_ID}/templates/ce-config/flags.hbs`,
+            scrollable: [""],
         },
         dependentEffects: {
             id: "dependentEffects",
             template: `modules/${MODULE_ID}/templates/ce-config/dependent-effects.hbs`,
+            scrollable: [""],
         },
         footer: {
             template: "templates/generic/form-footer.hbs",
@@ -263,6 +266,17 @@ class ConvenientEffectConfigV2 extends (HandlebarsApplicationMixin(
         const form = this.element as HTMLFormElement;
         const incrementMultiSelect = form.querySelector('multi-select[name="incrementEffectIds"]');
         incrementMultiSelect?.addEventListener("change", this.#onIncrementSelectionChange);
+
+        if (!options.isFirstRender && this.position.height === "auto") {
+            this.setPosition({});
+        }
+    }
+
+    changeTab(tab: string, group: string, options?: { updatePosition?: boolean; [key: string]: unknown }): void {
+        super.changeTab(tab, group, options);
+        if (options?.updatePosition !== false && this.position.height === "auto") {
+            this.setPosition({});
+        }
     }
 
     #onIncrementSelectionChange = async (): Promise<void> => {

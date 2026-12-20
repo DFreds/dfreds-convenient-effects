@@ -31,7 +31,34 @@
     }
 }
 
+body.detached {
+    #convenient-effect-config,
+    #nested-effect-selection-dialog {
+        max-height: 100vh;
+        max-width: 100vw;
+    }
+}
+
 #convenient-effect-config {
+    .window-content {
+        min-height: 0;
+
+        > header,
+        > nav.tabs,
+        > footer.form-footer {
+            flex: none;
+        }
+
+        > section.tab {
+            flex: 1 1 auto;
+            min-height: 0;
+
+            > .form-group {
+                flex: none;
+            }
+        }
+    }
+
     fieldset {
         margin-bottom: 1rem;
 
