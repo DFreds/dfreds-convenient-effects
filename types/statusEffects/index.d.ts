@@ -10,7 +10,7 @@ declare global {
 
     interface IFindStatusEffect {
         /**
-         * The foundry effect ID or the SE effect ID
+         * The foundry effect ID, SE effect ID, or CE effect ID
          */
         effectId?: string | null;
 
@@ -22,7 +22,7 @@ declare global {
 
     interface IHasStatusEffectApplied {
         /**
-         * The foundry effect ID or the SE effect ID
+         * The foundry effect ID, SE effect ID, or CE effect ID
          */
         effectId?: string;
 
@@ -39,7 +39,7 @@ declare global {
 
     interface IToggleStatusEffect {
         /**
-         * The foundry effect ID or the CE effect ID
+         * The foundry effect ID, SE effect ID, or CE effect ID
          */
         effectId?: string;
 
@@ -63,12 +63,19 @@ declare global {
          * if the origin matches.
          */
         origin?: ActiveEffectOrigin | null;
+
+        /**
+         * For linked Convenient Effects that are increment chains or leveled
+         * statuses, the direction of the update (1 to increment, -1 to decrement).
+         * Ignored for other effects. Set to 1 by default.
+         */
+        direction?: 1 | -1;
     }
 
     interface IAddStatusEffect {
         /**
-         * The foundry effect ID or the SE effect ID. If defined, prioritized over
-         * `effectName`.
+         * The foundry effect ID, SE effect ID, or CE effect ID. If defined,
+         * prioritized over `effectName`.
          */
         effectId?: string;
 
@@ -91,12 +98,19 @@ declare global {
          * The origin of the effect
          */
         origin?: ActiveEffectOrigin | null;
+
+        /**
+         * For linked Convenient Effects that are increment chains or leveled
+         * statuses, the direction of the update (1 to increment, -1 to decrement).
+         * Ignored for other effects. Set to 1 by default.
+         */
+        direction?: 1 | -1;
     }
 
     interface IRemoveStatusEffect {
         /**
-         * The foundry effect ID or the SE effect ID to remove. If defined,
-         * prioritized over `effectName`
+         * The foundry effect ID, SE effect ID, or CE effect ID to remove. If
+         * defined, prioritized over `effectName`
          */
         effectId?: string;
 
@@ -126,8 +140,8 @@ declare global {
 
     interface IDeleteStatusEffect {
         /**
-         * The foundry effect ID or the SE effect ID to remove. If defined,
-         * prioritized over `effectName`
+         * The foundry effect ID, SE effect ID, or CE effect ID to remove. If
+         * defined, prioritized over `effectName`
          */
         effectId?: string;
 

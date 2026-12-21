@@ -1,5 +1,6 @@
 import { Module } from "@client/packages/_module.mjs";
 import { ActiveEffectSource } from "@client/documents/_module.mjs";
+import { MODULE_IDS } from "../constants.ts";
 import { Flags } from "./flags.ts";
 import { notEmpty } from "./types.ts";
 
@@ -206,6 +207,17 @@ function findAllIncrementEffectIds({ backup }: FindOptions): string[] {
     return incrementEffectIds;
 }
 
+function findLinkedStatusEffect(ceEffectId: string | undefined): ActiveEffect<Item<any>> | undefined {
+    if (!ceEffectId) return undefined;
+
+    const statusEffectsModule = findModuleById(MODULE_IDS.STATUS_EFFECTS) as StatusEffectsModule | undefined;
+    if (!statusEffectsModule?.active) return undefined;
+
+    return statusEffectsModule.api
+        ?.findStatusEffects()
+        .find((statusEffect) => Flags.getCeEffectId(statusEffect) === ceEffectId);
+}
+
 export {
     findModuleById,
     findDocumentByUuid,
@@ -222,4 +234,5 @@ export {
     findIncrementParentOf,
     findExistingIncrementEffectIds,
     findAllIncrementEffectIds,
+    findLinkedStatusEffect,
 };

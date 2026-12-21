@@ -1,5 +1,11 @@
 import { ApplicationConfiguration } from "@client/applications/_types.mjs";
-import { findEffectByCeId, findEffectByUuid, findFolder, findModuleById } from "../../utils/finds.ts";
+import {
+    findEffectByCeId,
+    findEffectByUuid,
+    findFolder,
+    findLinkedStatusEffect,
+    findModuleById,
+} from "../../utils/finds.ts";
 import { getActorUuids, getApi, getItemType, isEffectIncrementable } from "../../utils/gets.ts";
 import { MODULE_IDS } from "../../constants.ts";
 import { ContextMenuEntry } from "@client/applications/ux/context-menu.mjs";
@@ -244,15 +250,11 @@ class ConvenientEffectsV2 extends ConvenientDirectoryMixin(AbstractSidebarTab) {
                     if (!statusEffectsModule?.active) return;
 
                     const statusEffectsApi = statusEffectsModule.api;
-                    const statusEffect = statusEffectsApi.findStatusEffect({
-                        effectId: ceEffectId,
-                        effectName: ceEffect.name,
-                    });
+                    const statusEffect = findLinkedStatusEffect(ceEffectId);
 
                     if (statusEffect) {
                         await statusEffectsApi.deleteStatusEffect({
-                            effectId: ceEffectId,
-                            effectName: ceEffect.name,
+                            effectId: statusEffect.id,
                         });
                     } else {
                         await statusEffectsApi.createNewStatusEffects({

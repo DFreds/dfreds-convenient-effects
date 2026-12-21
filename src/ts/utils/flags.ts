@@ -15,11 +15,13 @@ class Flags {
         INCREMENT_EFFECT_IDS: "incrementEffectIds",
         PARENT_EFFECT_ID: "parentEffectId",
         FOLDER_COLOR: "folderColor",
+    };
 
-        // DAE
+    static #DAE_KEYS = {
         STACKABLE: "stackable",
+    };
 
-        // Status Effects
+    static #SE_KEYS = {
         IS_STATUS_EFFECT: "isStatusEffect",
     };
 
@@ -157,19 +159,23 @@ class Flags {
     }
 
     static getStackableDae(effect: ActiveEffect<any> | PreCreate<ActiveEffectSource>): string | undefined {
-        return foundry.utils.getProperty(effect, `flags.${MODULE_IDS.DAE}.${this.#KEYS.STACKABLE}`) as
+        return foundry.utils.getProperty(effect, `flags.${MODULE_IDS.DAE}.${this.#DAE_KEYS.STACKABLE}`) as
             string | undefined;
     }
 
-    static setIsStatusEffect(document: PreCreate<ItemSource> | PreCreate<ActiveEffectSource>, value: boolean): boolean {
-        if (document.flags?.[MODULE_IDS.STATUS_EFFECTS]) {
-            return foundry.utils.setProperty(
+    static isStatusEffect(document: Item<any> | object): boolean {
+        return (
+            (foundry.utils.getProperty(
                 document,
-                `flags.${MODULE_IDS.STATUS_EFFECTS}.${this.#KEYS.IS_STATUS_EFFECT}`,
-                value,
-            );
+                `flags.${MODULE_IDS.STATUS_EFFECTS}.${this.#SE_KEYS.IS_STATUS_EFFECT}`,
+            ) as boolean | undefined) ?? false
+        );
+    }
+
+    static clearStatusEffectFlags(document: PreCreate<ItemSource> | PreCreate<ActiveEffectSource>): void {
+        if (document.flags && MODULE_IDS.STATUS_EFFECTS in document.flags) {
+            delete document.flags[MODULE_IDS.STATUS_EFFECTS];
         }
-        return false;
     }
 }
 

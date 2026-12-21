@@ -11,7 +11,11 @@ const DeleteActiveEffect: Listener = {
         Hooks.on("deleteActiveEffect", (activeEffect: any, _metadata: any, _userId: any) => {
             const effect = activeEffect as ActiveEffect<any>;
 
-            if (Flags.isConvenient(effect) && effect.parent instanceof Item && Flags.isConvenient(effect.parent)) {
+            const isConvenient =
+                Flags.isConvenient(effect) && effect.parent instanceof Item && Flags.isConvenient(effect.parent);
+            const isStatusEffect = effect.parent instanceof Item && Flags.isStatusEffect(effect.parent);
+
+            if (isConvenient || isStatusEffect) {
                 renderAppIfOpen();
             }
 

@@ -12,8 +12,9 @@ const UpdateActiveEffect: Listener = {
 
             const isConvenient =
                 Flags.isConvenient(effect) && effect.parent instanceof Item && Flags.isConvenient(effect.parent);
+            const isStatusEffect = effect.parent instanceof Item && Flags.isStatusEffect(effect.parent);
 
-            if (isConvenient) {
+            if (isConvenient || isStatusEffect) {
                 renderAppIfOpen();
             }
         });
