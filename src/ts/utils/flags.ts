@@ -163,13 +163,11 @@ class Flags {
             string | undefined;
     }
 
-    static isStatusEffect(document: Item<any> | object): boolean {
-        return (
-            (foundry.utils.getProperty(
-                document,
-                `flags.${MODULE_IDS.STATUS_EFFECTS}.${this.#SE_KEYS.IS_STATUS_EFFECT}`,
-            ) as boolean | undefined) ?? false
-        );
+    static isStatusEffect(document: Item<any> | object): boolean | undefined {
+        return foundry.utils.getProperty(
+            document,
+            `flags.${MODULE_IDS.STATUS_EFFECTS}.${this.#SE_KEYS.IS_STATUS_EFFECT}`,
+        ) as boolean | undefined;
     }
 
     static clearStatusEffectFlags(document: PreCreate<ItemSource> | PreCreate<ActiveEffectSource>): void {

@@ -13,9 +13,10 @@ const DeleteActiveEffect: Listener = {
 
             const isConvenient =
                 Flags.isConvenient(effect) && effect.parent instanceof Item && Flags.isConvenient(effect.parent);
-            const isStatusEffect = effect.parent instanceof Item && Flags.isStatusEffect(effect.parent);
+            const isLinkedStatusEffect =
+                effect.parent instanceof Item && Flags.isStatusEffect(effect.parent) && !!Flags.getCeEffectId(effect);
 
-            if (isConvenient || isStatusEffect) {
+            if (isConvenient || isLinkedStatusEffect) {
                 renderAppIfOpen();
             }
 
